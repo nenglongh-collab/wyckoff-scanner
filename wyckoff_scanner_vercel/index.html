@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>龙哥的顶级威科夫系统</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <h1>龙哥的顶级威科夫系统</h1>
+    <p id="status">正在加载模块...</p>
+  </header>
+
+  <main>
+    <div class="controls">
+      <select id="mode">
+        <option value="spring">Spring（吸筹震仓）</option>
+        <option value="upthrust">Upthrust（派发诱多）</option>
+      </select>
+      <button id="scan">开始扫描</button>
+    </div>
+
+    <div id="output"></div>
+  </main>
+
+  <footer>
+    © 2025 龙哥 · Wyckoff Trading System
+  </footer>
+
+  <script src="js/core.js"></script>
+  <script src="js/ui.js"></script>
+
+  <script>
+  fetch('modules/modules.json')
+    .then(res => res.json())
+    .then(files => {
+      const status = document.getElementById('status');
+      status.textContent = '加载模块中...';
+      return Promise.all(files.map(file => {
+        const s = document.createElement('script');
+        s.src = 'modules/' + file;
+        document.body.appendChild(s);
+        return new Promise(res => s.onload = res);
+      }));
+    })
+    .then(() => document.getElementById('status').textContent = '模块加载完成 ✅')
+    .catch(e => document.getElementById('status').textContent = '加载失败: ' + e);
+  </script>
+</body>
+</html>
